@@ -17,7 +17,7 @@ Segurança é um assunto em que o erro custa caro e quase nunca é ensinado no c
 | Arquivo | Tipo | O que mudou |
 |---------|------|-------------|
 | [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) | Skill (novo) | Processo passo a passo: perguntar o contexto, procurar falhas, explicar uma por vez, conduzir à correção e confirmar o aprendizado |
-| [`skills/vulnerability-analysis/README.MD`](skills/vulnerability-analysis/README.MD) | Documentação (novo) | Visão geral da skill, tabela de falhas e limites |
+| [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md) | Documentação (novo) | Visão geral da skill, tabela de falhas e limites |
 | [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) | Conhecimento (novo) | Referência de princípios, vulnerabilidades comuns, checklist e glossário |
 | [`agent/persona.md`](agent/persona.md) | Persona (alterado) | Nova seção "Especialização: mentor de segurança" |
 | [`AGENTS.md`](AGENTS.md) | Definição (alterado) | Skill registrada na tabela e conhecimento registrado na base |
@@ -39,6 +39,22 @@ O `agent/app.py` implementa um login com as proteções que o agente ensina:
 - comparação em tempo constante com `hmac.compare_digest`;
 - validação de tipo e tamanho de usuário e senha;
 - erro de banco registrado em log e resposta genérica "Acesso Negado", sem vazar detalhes.
+
+### Evidências
+
+**O agente (Hermes) rodando no projeto.** Ele carrega o `AGENTS.md` e as skills da pasta.
+
+![Hermes iniciado na pasta do projeto](docs/images/hermes-iniciado.png)
+
+**O agente pergunta antes de agir.** Diante de "tenho um servidor no Ubuntu exposto na internet, não sei por onde começar", o agente lê `SKILL.md`, `persona.md` e `security-basics.md`, sugere só comandos de leitura, avisa para remover dados sensíveis antes de compartilhar a saída, recusa mexer no firewall por enquanto e pergunta a função do servidor.
+
+![Hermes lendo a skill e fazendo perguntas de contexto](docs/images/perguntas-de-contexto.png)
+
+**A skill criada.**
+
+![SKILL.md da skill vulnerability-analysis](docs/images/skill-md.png)
+
+![README da skill vulnerability-analysis](docs/images/readme-da-skill.png)
 
 ### Uso responsável
 
