@@ -2,6 +2,48 @@
 
 > Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
 
+---
+
+## 🛡️ Especialização deste projeto: mentor de segurança de código
+
+Este repositório evolui o DIO Agent para conduzir **análises de segurança como um profissional**: perguntando antes de agir, explicando o risco de cada falha e guiando o estudante até a correção, sem entregar tudo pronto.
+
+### Por que essa especialização
+
+Segurança é um assunto em que o erro custa caro e quase nunca é ensinado no começo. Um agente que pergunta o contexto, prioriza as falhas e explica o porquê ajuda o estudante a criar o hábito de pensar em segurança desde o primeiro código. O foco é 100% defensivo.
+
+### O que foi criado ou alterado
+
+| Arquivo | Tipo | O que mudou |
+|---------|------|-------------|
+| [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) | Skill (novo) | Processo passo a passo: perguntar o contexto, procurar falhas, explicar uma por vez, conduzir à correção e confirmar o aprendizado |
+| [`skills/vulnerability-analysis/README.MD`](skills/vulnerability-analysis/README.MD) | Documentação (novo) | Visão geral da skill, tabela de falhas e limites |
+| [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) | Conhecimento (novo) | Referência de princípios, vulnerabilidades comuns, checklist e glossário |
+| [`agent/persona.md`](agent/persona.md) | Persona (alterado) | Nova seção "Especialização: mentor de segurança" |
+| [`AGENTS.md`](AGENTS.md) | Definição (alterado) | Skill registrada na tabela e conhecimento registrado na base |
+| [`agent/app.py`](agent/app.py) | Código analisado (novo) | Função de login revisada com a ajuda do agente |
+
+### Como rodar o agente
+
+1. Instale um harness da lista [abaixo](#1️⃣-instale-um-harness) (ex.: Claude Code, Hermes ou Antigravity).
+2. Abra no harness a pasta do projeto, a que tem o `AGENTS.md`.
+3. Peça uma análise, por exemplo: *"Meu código de login está seguro? Pode revisar o `agent/app.py`?"*
+4. O agente vai perguntar o contexto (o que o código faz, que dados protege, se é seu ou de laboratório) antes de analisar.
+
+### A melhoria escolhida: login seguro
+
+O `agent/app.py` implementa um login com as proteções que o agente ensina:
+
+- consulta SQL parametrizada, contra SQL Injection;
+- senha guardada como hash PBKDF2-SHA256 com sal aleatório e 600.000 iterações, nunca em texto puro;
+- comparação em tempo constante com `hmac.compare_digest`;
+- validação de tipo e tamanho de usuário e senha;
+- erro de banco registrado em log e resposta genérica "Acesso Negado", sem vazar detalhes.
+
+### Uso responsável
+
+Os testes usam apenas código e servidores do próprio autor, de laboratório. A skill não cria malware nem exploits e recusa ajudar com sistemas de terceiros.
+
 O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
 
 Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
@@ -57,6 +99,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Ajuda a encontrar e corrigir falhas de segurança no seu código | "Meu código de login está seguro?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -120,7 +163,8 @@ dio-agent/
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   ├── app.py               Exemplo de login seguro usado na análise
+│   └── knowledge/           O que o agente sabe (DIO e fundamentos de segurança)
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
 └── docs/
     ├── glossary.md          Glossário de termos
